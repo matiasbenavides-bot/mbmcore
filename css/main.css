@@ -1,0 +1,13 @@
+/* ============================================================
+   MBM Core Studio — cadena de imports (un solo <link> en el HTML)
+   El orden importa: tokens -> base -> secciones.
+   ============================================================ */
+@import url("tokens.css");
+@import url("base.css");
+@import url("hero.css");
+@import url("proyectos.css");
+@import url("servicios.css");
+@import url("about.css");
+@import url("contacto.css");
+@import url("animaciones.css");
+@import url("responsive.css");

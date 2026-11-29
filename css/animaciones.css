@@ -1,0 +1,144 @@
+/* ============================================================
+   ANIMACIONES — el "lujo" del sitio monocromo (DEC-042).
+   Reglas de rendimiento aplicadas:
+     - Se anima transform y opacity (compositables), nunca top/left/width.
+     - Un solo IntersectionObserver para todos los reveals, no uno por nodo.
+     - Sin librerías: 0 KB de dependencias.
+   ============================================================ */
+
+/* ---- Reveal por scroll ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out);
+  will-change: opacity, transform;
+  animation: revelarSeguro 0.01s 2.5s forwards;
+}
+
+/* 🔴 RED DE SEGURIDAD — obligatorio.
+   Si el IntersectionObserver no dispara (JS bloqueado, captura headless, error
+   de red, navegador viejo), TODA la página queda invisible: medido, 13 de 13
+   .reveal en opacity:0 y la captura salió 16 de 22 franjas en negro.
+   Esta animación fuerza opacity:1 a los 2.5 s pase lo que pase. El JS sigue
+   animando antes si funciona; esto sólo garantiza que el contenido se vea. */
+@keyframes revelarSeguro {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 🔴 ESTA REGLA ES OBLIGATORIA. La clase `.visible` la agrega js/app.js en
+   tiempo de ejecución, por eso NO aparece en el HTML. Al auditar "clases
+   muertas" comparando CSS contra HTML, `.visible` parece huérfana y se borra
+   — y entonces TODA la página queda en opacity:0 (contenido invisible).
+   Nunca borrar reglas de clases que el JS agrega: `.visible`, `.sin-js`. */
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+.reveal--izq { transform: translateX(-32px); }
+.reveal--izq.visible { transform: translateX(0); }
+
+.reveal--der { transform: translateX(32px); }
+.reveal--der.visible { transform: translateX(0); }
+/* Retardos escalonados (para listas y la escalera de servicios) */
+.reveal[data-d="1"] { transition-delay: 0.08s; }
+.reveal[data-d="2"] { transition-delay: 0.16s; }
+.reveal[data-d="3"] { transition-delay: 0.24s; }
+.reveal[data-d="4"] { transition-delay: 0.32s; }
+.reveal[data-d="5"] { transition-delay: 0.40s; }
+
+/* ---- Trazo de las fichas SVG: se dibujan solas ---- */
+/* ---- La escalera: la línea superior crece al entrar ---- */
+.escalera {
+  position: relative;
+}
+.escalera.visible::before {
+  transform: scaleX(1);
+}
+.escalera::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 1px;
+  background: var(--blanco);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.3s var(--ease-out);
+}
+
+/* ---- El panel del catálogo: las fichas entran una por una ---- */
+
+/* ---- Botones: barrido de blanco de izquierda a derecha ---- */
+.btn {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--blanco);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out);
+}
+.btn:hover::before { transform: scaleX(1); }
+.btn:hover { color: var(--n-000); border-color: var(--blanco); }
+
+/* ---- Enlaces del pie ---- */
+.pie a {
+  position: relative;
+  display: inline-block;
+}
+.pie a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 100%; height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+.pie a:hover::after { transform: scaleX(1); }
+
+/* ---- Fichas del catálogo: brillo al pasar el cursor ---- */
+
+/* ---- Impacto del cursor sobre la retícula del hero (JS mueve --mx/--my) ---- */
+.hero__cursor {
+  position: absolute;
+  z-index: 1;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,0.07), transparent 62%);
+  transform: translate3d(calc(var(--mx, 50%) - 50%), calc(var(--my, 50%) - 50%), 0);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+.hero:hover .hero__cursor { opacity: 1; }
+
+/* ---- Respeta la preferencia de menos movimiento ---- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .escalera::before,
+  .btn::before {
+    transform: none !important;
+    transition: none !important;
+  }
+  .escalera::before { transform: scaleX(1) !important; }
+  .hero__cursor { display: none; }
+  .hero__reticula,
+  .hero__halo,
+  .hero__horizonte { animation: none !important; opacity: 0.42; }
+}

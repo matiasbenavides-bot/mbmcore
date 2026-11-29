@@ -1,0 +1,256 @@
+/* ============================================================
+   HERO — monocromo de alto contraste.
+   DEC-041/042: sin color. La riqueza viene de la retícula animada,
+   la tipografía enorme y el contraste blanco/negro puro.
+   ============================================================ */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 0 clamp(1.25rem, 5vw, 3rem);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--n-000);
+}
+
+/* ---- Retícula: se DIBUJA al cargar (scaleX/scaleY, compositable) ---- */
+.hero__reticula {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.07) 1px, transparent 1px);
+  background-size: 84px 84px;
+  mask-image: radial-gradient(ellipse 78% 65% at 50% 38%, #000 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 65% at 50% 38%, #000 25%, transparent 78%);
+  /* animation: reticulaEntra 1.6s var(--ease-out) both; */
+}
+@keyframes reticulaEntra {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 0.42; transform: scale(1); }
+}
+
+/* ---- Halo central: un blanco difuso, no un color ---- */
+.hero__halo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 55% 38% at 50% 42%, rgba(255,255,255,0.10), transparent 68%);
+  /* animation: haloEntra 2.2s var(--ease-out) both; */
+}
+@keyframes haloEntra {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---- Línea de horizonte: barre el ancho al cargar ---- */
+.hero__horizonte {
+  position: absolute;
+  left: 0; right: 0;
+  top: 68%;
+  height: 1px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.32) 35%, rgba(255,255,255,0.32) 65%, transparent);
+  transform-origin: center;
+  /* animation: horizonteEntra 1.8s 0.35s var(--ease-out) both; */
+}
+@keyframes horizonteEntra {
+  from { transform: scaleX(0); opacity: 0; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+
+/* ---- Contenido por sobre las capas ---- */
+.hero__top,
+.hero__body,
+.hero__foot {
+  position: relative;
+  z-index: 2;
+}
+
+.hero__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.75rem 0;
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+/* ============================================================
+   ISOTIPO — DEC-040: MBM limpio, SIN espejo.
+   El espejo producía "MMB" (defecto real medido). Aquí se resuelve
+   con espaciado óptico y el punto de la B como firma, no con un truco.
+   ============================================================ */
+.marca {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  color: var(--blanco);
+  text-decoration: none;
+}
+.marca:hover { color: var(--blanco); }
+
+.marca__iso {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;       /* aire entre letras: lo hace intencional */
+  color: var(--blanco);
+  line-height: 1;
+  display: inline-flex;
+  align-items: baseline;
+  /* Sin transform, sin espejo: M B M en ese orden exacto */
+}
+
+.marca__core {
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gris-200);
+  transition: color 0.4s var(--ease);
+}
+.marca:hover .marca__core { color: var(--blanco); }
+
+.hero__nav {
+  display: flex;
+  gap: clamp(1rem, 2.4vw, 2.2rem);
+  font-size: var(--t-small);
+  letter-spacing: 0.05em;
+}
+.hero__nav a {
+  color: var(--gris-200);
+  position: relative;
+  padding-bottom: 3px;
+  transition: color 0.35s var(--ease);
+}
+/* Subrayado que se extiende desde la izquierda */
+.hero__nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 1px;
+  background: var(--blanco);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+.hero__nav a:hover { color: var(--blanco); }
+.hero__nav a:hover::after { transform: scaleX(1); }
+
+/* ---- Cuerpo ---- */
+.hero__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: var(--max-w);
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(2rem, 8vh, 5.5rem) 0;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: var(--t-micro);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gris-200);
+  margin-bottom: clamp(1rem, 2.5vh, 1.75rem);
+  /* animation: sube 1s 0.15s var(--ease-out) both; */
+}
+.hero__eyebrow::before {
+  content: "";
+  width: 3rem;
+  height: 1px;
+  background: var(--blanco);
+  transform-origin: left;
+  /* animation: lineaEntra 1.2s 0.3s var(--ease-out) both; */
+}
+@keyframes lineaEntra {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.hero__title {
+  font-size: var(--t-hero);
+  /* 🔴 El título creció al cambiar el copy ("Museos con su presentación en línea,
+     hecha a tu medida" es mucho más largo que "Lo que guardas merece que lo vean").
+     Con --t-hero hasta 7.5rem (120px) ocupaba 339px de alto en 4 líneas y se salía
+     del hero (overflow:hidden). Se acota el máximo y se amplía el ancho útil. */
+  max-width: 24ch;
+  margin-bottom: clamp(1.25rem, 3vh, 2rem);
+  color: var(--blanco);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  /* animation: sube 1.1s 0.25s var(--ease-out) both; */
+}
+.hero__title em {
+  font-style: italic;
+  font-weight: 400;
+  /* Sin color: el énfasis es un trazo, no un tono */
+  position: relative;
+  white-space: nowrap;
+}
+.hero__title em::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0.1em;
+  height: 2px;
+  background: var(--blanco);
+  transform-origin: left;
+  /* animation: lineaEntra 1.4s 1.1s var(--ease-out) both; */
+}
+
+.hero__lead {
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  color: var(--gris-100);
+  max-width: 54ch;
+  line-height: 1.6;
+  /* animation: sube 1.1s 0.4s var(--ease-out) both; */
+}
+
+@keyframes sube {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Pie del hero ---- */
+.hero__foot {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 2rem;
+  font-size: var(--t-micro);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gris-300);
+  max-width: var(--max-w);
+  width: 100%;
+  margin: 0 auto;
+  /* animation: sube 1.1s 0.9s var(--ease-out) both; */
+}
+.hero__foot span {
+  display: block;
+  width: 1px;
+  height: 2.5rem;
+  background: linear-gradient(to bottom, var(--blanco), transparent);
+  /* animation: baja 2.4s var(--ease) infinite; */
+  transform-origin: top;
+}
+@keyframes baja {
+  0%, 100% { transform: scaleY(0.3); opacity: 0.3; }
+  50%      { transform: scaleY(1);   opacity: 1; }
+}

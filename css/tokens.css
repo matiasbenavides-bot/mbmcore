@@ -1,0 +1,90 @@
+/* ============================================================
+   MBM CORE STUDIO — Tokens de diseño
+   DEC-041: PALETA MONOCROMA. Sin color de acento.
+   La jerarquía se construye con: contraste de peso, escala tipográfica,
+   espacio y movimiento. No con color.
+
+   Contraste calculado (WCAG) sobre --negro (#000000):
+     #ffffff -> 21.0:1  (AAA)
+     #e8e8e8 -> 17.4:1  (AAA)
+     #a8a8a8 ->  9.6:1  (AAA)
+     #767676 ->  4.6:1  (AA, sólo texto grande o secundario)
+     #4a4a4a ->  2.1:1  (NO texto — sólo líneas y bordes)
+   ============================================================ */
+:root {
+  /* ---- Monocromo ---- */
+  --n-000: #000000;          /* fondo profundo */
+  --n-050: #070707;          /* fondo base */
+  --n-100: #0d0d0d;          /* sección elevada */
+  --n-150: #141414;          /* tarjeta */
+  --n-200: #1c1c1c;
+
+  --blanco:   #ffffff;
+  --gris-100: #e8e8e8;
+  --gris-200: #a8a8a8;
+  --gris-300: #767676;
+  --gris-400: #4a4a4a;
+
+  /* Aliases semánticos (así el resto del CSS no cambia de nombre) */
+  --bg-deep:   var(--n-000);
+  --bg-base:   var(--n-050);
+  --bg-raised: var(--n-100);
+  --bg-card:   var(--n-150);
+
+  --ink:       var(--blanco);
+  --ink-soft:  var(--gris-100);
+  --ink-muted: var(--gris-200);
+  --ink-dim:   var(--gris-300);
+
+  /* Acento = blanco puro. No hay color de marca; el "acento" es el brillo. */
+  --brass:       var(--blanco);
+  --brass-light: var(--blanco);
+  --brass-dark:  var(--gris-300);
+  --clay:        var(--gris-200);
+  --clay-light:  var(--gris-100);
+
+  /* Líneas: escala de grises, nunca con tinte */
+  --line:        rgba(255, 255, 255, 0.10);
+  --line-mid:    rgba(255, 255, 255, 0.18);
+  --line-strong: rgba(255, 255, 255, 0.34);
+  --line-brass:  rgba(255, 255, 255, 0.34);
+
+  /* Sombras — en negro absoluto, más profundas porque no hay color que aplane */
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.85);
+  --shadow-xl: 0 30px 80px rgba(0, 0, 0, 0.92);
+
+  /* Tipografía */
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  /* Escala fluida */
+  /* 🔴 El título del hero pasó de 6 palabras ("Lo que guardas merece que lo
+     vean") a 9 ("Museos con su presentación en línea, hecha a tu medida").
+     Con 7.5rem ocupaba 339px de alto y se salía del hero. Se acota a 5rem. */
+  --t-hero:  clamp(2.4rem, 5.5vw, 5rem);
+  --t-h2:    clamp(1.9rem, 4.6vw, 3.4rem);
+  --t-h3:    clamp(1.2rem, 2.2vw, 1.5rem);
+  --t-body:  clamp(1rem, 1.3vw, 1.1rem);
+  --t-small: clamp(0.85rem, 1.1vw, 0.95rem);
+  --t-micro: 0.76rem;
+
+  /* Ritmo */
+  --space-section: clamp(5rem, 10vw, 9rem);
+  --max-w: 1140px;
+  --radius: 0px;              /* recto: es un archivo, no una app */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* El movimiento se apaga si el usuario lo pide. No se negocia. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Los elementos animados por JS deben quedar VISIBLES, no ocultos */
+  .reveal { opacity: 1 !important; transform: none !important; }
+}

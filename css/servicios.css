@@ -1,0 +1,139 @@
+/* ============================================================
+   SERVICIOS — la escalera: museos -> pymes -> a medida (DEC-021).
+   Tres columnas, sin tarjetas flotantes: es un archivo, no una app.
+   ============================================================ */
+
+.seccion {
+  padding: var(--space-section) clamp(1.25rem, 5vw, 3rem);
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.seccion__cabecera {
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  max-width: 48ch;
+}
+
+.seccion__num {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.22em;
+  color: var(--blanco);
+  margin-bottom: 0.85rem;
+}
+
+.seccion__title {
+  font-size: var(--t-h2);
+  margin-bottom: 1rem;
+}
+
+.seccion__lead {
+  color: var(--ink-soft);
+  font-size: var(--t-body);
+}
+
+/* ---- Escalera de tres pasos ---- */
+.escalera {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line-mid);
+}
+
+.paso {
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 2.5vw, 2rem);
+  border-bottom: 1px solid var(--line-mid);
+  border-right: 1px solid var(--line-mid);
+  position: relative;
+  transition: background 0.35s var(--ease);
+}
+.paso:last-child { border-right: none; }
+.paso:hover { background: rgba(255, 255, 255, 0.035); }
+
+.paso__n {
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+.paso__title {
+  font-size: var(--t-h3);
+  font-family: var(--serif);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0;
+}
+
+.paso__desc {
+  font-size: var(--t-small);
+  color: var(--ink-soft);
+  margin-bottom: 1.25rem;
+}
+
+.paso__lista {
+  font-size: var(--t-small);
+  color: var(--ink-muted);
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+}
+.paso__lista li {
+  padding-left: 1.1rem;
+  position: relative;
+}
+.paso__lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 1px;
+  background: var(--blanco);
+}
+
+/* Aviso de que los precios son de referencia, no cotización */
+.precios-nota {
+  margin-top: 1.5rem;
+  font-size: var(--t-micro);
+  color: var(--ink-muted);
+  max-width: 62ch;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   DEC-047: el escalón 1 (museos) es el FOCO declarado.
+   Se distingue del resto sin usar color: fondo más claro + borde superior.
+   Los otros dos quedan atenuados: existen, pero no compiten.
+   ============================================================ */
+.es-paso--foco {
+  background: var(--n-150);
+  position: relative;
+}
+.es-paso--foco::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--blanco);
+}
+.es-paso--foco .paso__n {
+  color: var(--blanco);
+}
+.es-paso--foco .paso__title {
+  color: var(--blanco);
+}
+
+/* Los no-foco se atenúan: el ojo debe caer primero en el escalón 1 */
+/* ⚠️ NO usar `opacity` directa: .paso también es .reveal, y el reveal
+   controla opacity para la animación de entrada. Pisar opacity aquí deja
+   el escalón invisible hasta que el JS lo marca visible (bug medido:
+   foco con opacity:0). Se atenúa con FILTRO de color del texto, que no
+   compite con la opacidad del reveal. */
+.escalera > .paso:not(.es-paso--foco) .paso__desc,
+.escalera > .paso:not(.es-paso--foco) .paso__lista,
+.escalera > .paso:not(.es-paso--foco):hover .paso__desc,
+.escalera > .paso:not(.es-paso--foco):hover .paso__lista,

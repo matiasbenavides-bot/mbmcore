@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MBM Core Studio">
+  <!-- Isotipo MBM — DEC-040.
+       CORREGIDO: la versión anterior tenía la M central espejada y se leía "MMB".
+       Ahora son tres letras en orden M-B-M, sin transformaciones.
+       Monocromo (blanco sobre negro) porque la marca es monocroma (DEC-041).
+       width/height explícitos: sin ellos el SVG colapsa en algunos navegadores. -->
+  <rect width="64" height="64" fill="#000000"/>
+  <g fill="#ffffff" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="800" text-anchor="middle">
+    <text x="32" y="40" letter-spacing="1.5">MBM</text>
+  </g>
+  <!-- Regla inferior: firma de la marca, presente también en el favicon -->
+  <rect x="14" y="46" width="36" height="1.5" fill="#ffffff" opacity="0.55"/>
+</svg>

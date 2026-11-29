@@ -1,0 +1,66 @@
+/* ============================================================
+   RESPONSIVE
+   El sitio se construye fluido con clamp() en los tokens; aquí sólo
+   van los cambios de ESTRUCTURA (columnas que colapsan), no de tamaño
+   de texto. Regla del proyecto: responsive se verifica ANTES de publicar.
+   ============================================================ */
+
+/* ---- Tableta ancha: la escalera pasa a 2 + 1 ---- */
+@media (max-width: 900px) {
+  .escalera {
+    grid-template-columns: 1fr 1fr;
+  }
+  .paso:nth-child(2) { border-right: none; }
+  .paso:nth-child(3) {
+    grid-column: 1 / -1;
+    border-right: none;
+  }
+
+  .about__inner,
+  .contacto__inner {
+    grid-template-columns: 1fr;
+  }
+  .contacto__lista {
+    border-left: none;
+    border-top: 1px solid var(--line-mid);
+    padding-left: 0;
+    padding-top: 1.5rem;
+  }
+}
+
+/* ---- Móvil ---- */
+@media (max-width: 640px) {
+  .hero { min-height: auto; padding-bottom: 3rem; }
+
+  .hero__top {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* La nav no cabe: se oculta la lista y se deja sólo el contacto.
+     No se usa menú hamburguesa porque una sola página no lo necesita. */
+  .hero__nav { display: none; }
+
+  .hero__body { padding: 3.5rem 0 2rem; }
+  .hero__title { max-width: 100%; }
+  .hero__foot { padding-bottom: 0; }
+
+  .escalera { grid-template-columns: 1fr; }
+  .paso { border-right: none; }
+
+  .contacto__acciones .btn { width: 100%; justify-content: center; }
+}
+
+/* ---- Pantallas muy angostas (320px): nada debe desbordar ---- */
+@media (max-width: 380px) {
+  .marca__core { display: none; }   /* en 320px el subtítulo rompe la línea */
+}
+
+/* ---- Impresión: esto se manda por correo a veces ---- */
+@media print {
+  .hero { min-height: auto; }
+  .hero::before, .hero::after { display: none; }
+  .hero__nav, .hero__foot, .btn { display: none; }
+  body { background: #fff; color: #000; }  .paso { border-color: #ccc; }
+  a { color: #000; text-decoration: underline; }
+}
