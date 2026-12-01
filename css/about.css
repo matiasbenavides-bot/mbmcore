@@ -32,3 +32,15 @@
 .about__texto p {
   color: var(--ink-soft);
   margin-bottom: 1rem;
+}
+
+/* El método (Hermes) cierra la sección: más apagado y separado, para que el
+   resultado se lea primero. El selector se escribe como `.about__texto
+   .about__metodo` a propósito: `.about__texto p` tiene más especificidad y
+   pisaba el color (medido: quedaba #e8e8e8 en vez de #a8a8a8). */
+.about__texto .about__metodo {
+  color: var(--ink-muted);
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
